@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining all routes for customer, admin, and franchise sections with proper layout wrappers and protected routes.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog for new users to complete their profile with name and email, using the correct Role enum from backend types.",
+  "frontend/src/hooks/useCheckout.ts": "Custom hook managing checkout flow including shipping address, order submission with proper enum types for PaymentStatus and OrderStatus.",
+  "frontend/src/pages/CheckoutPage.tsx": "Checkout page with shipping form and order summary, properly using FranchiseStatus and PaymentStatus enums from backend.",
+  "frontend/src/pages/CheckoutSuccessPage.tsx": "Order confirmation page displayed after successful checkout, simplified without relying on router state.",
+  "frontend/src/pages/HomePage.tsx": "Homepage with hero section, features showcase, and featured products grid using programmatic navigation instead of Link components for dynamic routes.",
+  "frontend/src/pages/ProductCatalogPage.tsx": "Product catalog page with filtering sidebar and product grid, using programmatic navigation for dynamic product detail routes.",
+  "frontend/src/pages/OrderTrackingPage.tsx": "Order tracking page with search form and status timeline, properly converting backend enums to strings for display.",
+  "frontend/src/pages/admin/AdminDashboardPage.tsx": "Admin dashboard overview with statistics cards and recent orders, using proper enum comparisons and string conversions.",
+  "frontend/src/pages/admin/AllOrdersPage.tsx": "Admin page displaying all orders in a table with proper enum handling for payment and order statuses.",
+  "frontend/src/pages/admin/FranchiseApprovalPage.tsx": "Admin page for managing franchise approvals and suspensions with correct FranchiseStatus enum usage.",
+  "frontend/src/pages/franchise/FranchiseDashboardPage.tsx": "Franchise owner dashboard showing order statistics and earnings with proper enum comparisons.",
+  "frontend/src/pages/franchise/OrdersManagementPage.tsx": "Franchise orders management page with status update buttons using correct OrderStatus enum values.",
+  "frontend/src/pages/franchise/EarningsPage.tsx": "Franchise earnings page with commission breakdown and timeline chart, properly handling PayoutStatus enum.",
+  "frontend/src/pages/franchise/CustomersPage.tsx": "Franchise customers page displaying unique customers derived from orders with order counts and total spending.",
+  "frontend/src/pages/franchise/CommissionStatementPage.tsx": "Franchise commission statements page with downloadable CSV export functionality and proper enum handling.",
+  "frontend/src/index.css": "Global styles with custom OKLCH color system using warm orange and teal tones as primary colors, avoiding blue and purple."
+}

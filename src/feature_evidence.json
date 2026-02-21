@@ -1,0 +1,220 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-public-customer-facing-storefront-pages-in-react-homepage-product-catalog-with-filtering-and-search-product-details-page-shopping-cart-checkout-flow-login-register-forms-and-order-tracking-page-use-tailwind-css-for-styling",
+      "featureTitle": "Create public customer-facing storefront pages in React: Homepage, Product Catalog with filtering and search, Product Details page, Shopping Cart, Checkout flow, Login/Register forms, and Order Tracking page. Use Tailwind CSS for styling.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Navbar.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/LoginPage.tsx",
+        "frontend/src/pages/OrderTrackingPage.tsx",
+        "frontend/src/pages/ProductCatalogPage.tsx",
+        "frontend/src/pages/ProductDetailsPage.tsx",
+        "frontend/src/pages/RegisterPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-super-admin-dashboard-in-react-with-product-management-full-crud-franchise-approval-panel-inventory-allocation-grid-orders-control-view-all-override-status-approve-refunds-revenue-chart-and-notification-center-require-super-admin-role",
+      "featureTitle": "Create Super Admin dashboard in React with Product Management (full CRUD), Franchise Approval Panel, Inventory Allocation Grid, Orders Control (view all, override status, approve refunds), Revenue Chart, and Notification Center. Require SUPER_ADMIN role.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AccessDeniedScreen.tsx",
+        "frontend/src/components/admin/AdminLayout.tsx",
+        "frontend/src/pages/admin/AdminDashboardPage.tsx",
+        "frontend/src/pages/admin/AllOrdersPage.tsx",
+        "frontend/src/pages/admin/FranchiseApprovalPage.tsx",
+        "frontend/src/pages/admin/InventoryAllocationPage.tsx",
+        "frontend/src/pages/admin/ProductManagementPage.tsx",
+        "frontend/src/pages/admin/RevenueAnalyticsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-franchise-owner-dashboard-in-react-with-orders-table-assigned-to-their-franchise-fulfillment-update-controls-update-shipping-status-earnings-graph-showing-commission-over-time-customer-list-and-commission-statement-download-require-franchise-role-and-filter-data-by-franchiseid",
+      "featureTitle": "Create Franchise Owner dashboard in React with Orders Table (assigned to their franchise), Fulfillment Update controls (update shipping status), Earnings Graph showing commission over time, Customer List, and Commission Statement download. Require FRANCHISE role and filter data by franchiseId.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/franchise/FranchiseLayout.tsx",
+        "frontend/src/pages/franchise/CommissionStatementPage.tsx",
+        "frontend/src/pages/franchise/CustomersPage.tsx",
+        "frontend/src/pages/franchise/EarningsPage.tsx",
+        "frontend/src/pages/franchise/FranchiseDashboardPage.tsx",
+        "frontend/src/pages/franchise/OrdersManagementPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-shopping-cart-state-management-in-react-using-react-query-support-add-to-cart-remove-from-cart-update-quantity-and-persist-cart-in-browser-storage-calculate-cart-total-and-item-count",
+      "featureTitle": "Implement shopping cart state management in React using React Query. Support add to cart, remove from cart, update quantity, and persist cart in browser storage. Calculate cart total and item count.",
+      "files": [
+        "frontend/src/components/AddToCartButton.tsx",
+        "frontend/src/components/CartIcon.tsx",
+        "frontend/src/hooks/useCart.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-checkout-flow-in-react-that-collects-shipping-address-validates-inventory-allocation-for-the-franchise-displays-order-summary-with-commission-calculation-preview-and-submits-order-to-backend-handle-payment-status-updates",
+      "featureTitle": "Implement checkout flow in React that collects shipping address, validates inventory allocation for the franchise, displays order summary with commission calculation preview, and submits order to backend. Handle payment status updates.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/checkout/OrderSummary.tsx",
+        "frontend/src/components/checkout/ShippingForm.tsx",
+        "frontend/src/hooks/useCheckout.ts",
+        "frontend/src/pages/CheckoutSuccessPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-authentication-flow-in-react-with-login-and-registration-forms-store-jwt-token-in-localstorage-after-successful-login-include-token-in-api-request-headers-redirect-based-on-user-role-super-admin-to-admin-dashboard-franchise-to-franchise-dashboard-customer-to-storefront",
+      "featureTitle": "Implement authentication flow in React with login and registration forms. Store JWT token in localStorage after successful login. Include token in API request headers. Redirect based on user role: SUPER_ADMIN to admin dashboard, FRANCHISE to franchise dashboard, CUSTOMER to storefront.",
+      "files": [
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/components/ProtectedRoute.tsx",
+        "frontend/src/hooks/useAuth.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-product-filtering-and-search-in-react-on-the-catalog-page-support-filtering-by-category-price-range-and-availability-include-text-search-by-product-name-and-description-update-url-query-parameters-to-maintain-filter-state",
+      "featureTitle": "Implement product filtering and search in React on the catalog page. Support filtering by category, price range, and availability. Include text search by product name and description. Update URL query parameters to maintain filter state.",
+      "files": [
+        "frontend/src/components/ProductFilters.tsx",
+        "frontend/src/hooks/useProductFilters.ts",
+        "frontend/src/pages/ProductCatalogPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-order-tracking-page-in-react-where-customers-can-enter-their-order-number-and-email-to-view-order-status-timeline-placed-processing-shipped-delivered-shipping-details-and-items-display-estimated-delivery-date",
+      "featureTitle": "Implement order tracking page in React where customers can enter their order number and email to view order status, timeline (Placed → Processing → Shipped → Delivered), shipping details, and items. Display estimated delivery date.",
+      "files": [
+        "frontend/src/components/OrderStatusTimeline.tsx",
+        "frontend/src/pages/OrderTrackingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-minimal-modern-and-cohesive-visual-design-system-for-the-application-with-a-distinct-color-palette-avoid-blue-and-purple-consistent-typography-hierarchy-button-styles-card-components-and-form-input-styling-apply-consistently-across-all-pages-and-dashboards",
+      "featureTitle": "Create a minimal, modern, and cohesive visual design system for the application with a distinct color palette (avoid blue and purple), consistent typography hierarchy, button styles, card components, and form input styling. Apply consistently across all pages and dashboards.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-23"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

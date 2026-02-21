@@ -1,0 +1,487 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Frontend Implementation for Multi-Tenant Franchise E-Commerce Platform",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "summary": "Create public customer-facing storefront pages",
+      "acceptanceCriteria": [
+        "Homepage displays featured products and categories",
+        "Product catalog with filter and search functionality",
+        "Product details page shows images, description, price",
+        "Shopping cart with add/remove/update quantity",
+        "Checkout flow captures shipping and payment info",
+        "Login and registration forms with validation",
+        "Order tracking page by order number"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create customer homepage with featured products grid, category navigation, and hero section with branding. Fetch products using getAllProducts backend method. Use authorization component to handle guest access (no login required for browsing)."
+        },
+        {
+          "path": "frontend/src/pages/ProductCatalogPage.tsx",
+          "operation": "create",
+          "description": "Create product catalog page displaying all active products in a responsive grid. Integrate search and filtering UI (connects to REQ-18). Fetch products using getAllProducts backend method. Display product cards with image, name, price, and 'Add to Cart' button."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "create",
+          "description": "Create product details page showing product images carousel, full description, price, category, stock availability, and 'Add to Cart' button. Fetch single product using getProduct backend method with productId from route params."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create shopping cart page displaying cart items with quantity controls, remove buttons, subtotal, and 'Proceed to Checkout' button. Integrate with cart state management (REQ-15). Calculate totals client-side."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create checkout page with shipping address form, order summary, and payment method selection. Connects to REQ-16 checkout flow logic. Require user authentication using authorization component."
+        },
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "create",
+          "description": "Create login page with email/password form and link to registration page. Use authorization component for Internet Identity authentication. Display validation errors. Redirect based on role after login (REQ-17)."
+        },
+        {
+          "path": "frontend/src/pages/RegisterPage.tsx",
+          "operation": "create",
+          "description": "Create registration page with form fields for name, email, password, and role selection (CUSTOMER default). Use authorization component's user profile setup pattern. After registration, prompt for profile creation using saveCallerUserProfile."
+        },
+        {
+          "path": "frontend/src/pages/OrderTrackingPage.tsx",
+          "operation": "create",
+          "description": "Create order tracking page with lookup form (order number + email validation). Display order status timeline visualization, shipping details, and items list. Fetch order data using getOrder backend method. Connects to REQ-20."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for all customer-facing pages: /, /products, /products/:id, /cart, /checkout, /login, /register, /track-order. Wrap protected routes (checkout) with authentication guard. Include navigation header with cart icon and login button."
+        },
+        {
+          "path": "frontend/src/components/Navbar.tsx",
+          "operation": "create",
+          "description": "Create navigation header component with logo, search bar, category links, cart icon with item count badge, and login/logout button. Use authorization component's LoginButton pattern. Display user name when authenticated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Create Super Admin dashboard with product, franchise, inventory, and order management",
+      "acceptanceCriteria": [
+        "Product management with create, edit, delete, activate/deactivate",
+        "Franchise list with approve/suspend actions",
+        "Inventory allocation interface to assign stock to franchises",
+        "All orders view with status override capability",
+        "Revenue analytics chart visualization",
+        "Notification center for system alerts",
+        "Role check enforces SUPER_ADMIN access"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create Super Admin dashboard layout with navigation sidebar and overview cards showing total products, franchises, orders, and revenue. Use authorization component to enforce SUPER_ADMIN role check using isCallerAdmin backend method. Display AccessDeniedScreen for unauthorized users."
+        },
+        {
+          "path": "frontend/src/pages/admin/ProductManagementPage.tsx",
+          "operation": "create",
+          "description": "Create product management page with data table showing all products, create/edit modal forms, delete confirmation dialogs, and activate/deactivate toggles. Use getAllProducts, createProduct, updateProduct backend methods. Include image upload support using blob-storage component's ExternalBlob.fromBytes for product images."
+        },
+        {
+          "path": "frontend/src/pages/admin/FranchiseApprovalPage.tsx",
+          "operation": "create",
+          "description": "Create franchise approval panel displaying all franchises with status badges, approve/suspend action buttons. Use getAllFranchises, updateFranchise backend methods. Show franchise details including subdomain, location, commission rate, and banner image."
+        },
+        {
+          "path": "frontend/src/pages/admin/InventoryAllocationPage.tsx",
+          "operation": "create",
+          "description": "Create inventory allocation grid interface (REQ-19) with products as rows and franchises as columns. Display input fields for allocated stock quantities with validation. Use getInventoryByFranchise, updateInventory backend methods. Show global stock and prevent over-allocation."
+        },
+        {
+          "path": "frontend/src/pages/admin/AllOrdersPage.tsx",
+          "operation": "create",
+          "description": "Create all orders view with filterable/sortable data table, status badge display, and status override dropdown controls. Use getAllOrders, updateOrder backend methods. Include order details modal showing items, customer, franchise, and commission details."
+        },
+        {
+          "path": "frontend/src/pages/admin/RevenueAnalyticsPage.tsx",
+          "operation": "create",
+          "description": "Create revenue analytics page with charts displaying revenue trends, commission breakdown, and order volume (REQ-21). Use Recharts library for chart visualization. Fetch orders and commission data using getAllOrders, getCommissionsByFranchise backend methods. Include date range selector and export functionality."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminLayout.tsx",
+          "operation": "create",
+          "description": "Create admin layout wrapper component with sidebar navigation linking to all admin pages, header with admin branding, and role-based access guard. Reuse across all admin pages."
+        },
+        {
+          "path": "frontend/src/components/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create access denied screen component showing unauthorized message and redirect button. Used when role checks fail in admin and franchise dashboards."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add admin routes under /admin prefix: /admin/dashboard, /admin/products, /admin/franchises, /admin/inventory, /admin/orders, /admin/analytics. Wrap all admin routes with role guard requiring SUPER_ADMIN."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Create Franchise Owner dashboard with orders, fulfillment, earnings, and commission reporting",
+      "acceptanceCriteria": [
+        "Orders table filtered by franchise",
+        "Status update buttons (Processing, Shipped, Delivered)",
+        "Earnings graph shows commission trends",
+        "Customer list for franchise orders",
+        "Commission statement downloadable report",
+        "Data filtered by logged-in franchise owner",
+        "Role check enforces FRANCHISE access"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/franchise/FranchiseDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create Franchise Owner dashboard with overview cards showing order count, pending orders, total earnings, and pending payouts. Use authorization component to enforce FRANCHISE role check. Fetch franchise-specific data using getOrdersByFranchise and getCommissionsByFranchise backend methods, filtering by franchiseId from user profile."
+        },
+        {
+          "path": "frontend/src/pages/franchise/OrdersManagementPage.tsx",
+          "operation": "create",
+          "description": "Create franchise orders table page showing orders assigned to the franchise with status badges, fulfillment update controls, and order details. Use getOrdersByFranchise, updateOrder backend methods. Include status update buttons for Processing, Shipped, Delivered transitions."
+        },
+        {
+          "path": "frontend/src/pages/franchise/EarningsPage.tsx",
+          "operation": "create",
+          "description": "Create earnings page with commission timeline chart showing earnings over time, summary cards for pending vs paid commissions, and order count. Use Recharts library for visualization. Fetch commission data using getCommissionsByFranchise backend method (REQ-22)."
+        },
+        {
+          "path": "frontend/src/pages/franchise/CustomersPage.tsx",
+          "operation": "create",
+          "description": "Create customer list page showing unique customers who placed orders with the franchise. Derive customer list from getOrdersByFranchise results. Display customer names, email, and order counts."
+        },
+        {
+          "path": "frontend/src/pages/franchise/CommissionStatementPage.tsx",
+          "operation": "create",
+          "description": "Create commission statement page with detailed commission transaction table and download button. Generate PDF or CSV report from commission data fetched using getCommissionsByFranchise. Include date range filter."
+        },
+        {
+          "path": "frontend/src/components/franchise/FranchiseLayout.tsx",
+          "operation": "create",
+          "description": "Create franchise layout wrapper component with sidebar navigation, franchise branding section, and role-based access guard. Reuse across all franchise pages."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add franchise routes under /franchise prefix: /franchise/dashboard, /franchise/orders, /franchise/earnings, /franchise/customers, /franchise/statements. Wrap all franchise routes with role guard requiring FRANCHISE."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Implement shopping cart state management with React Query and localStorage persistence",
+      "acceptanceCriteria": [
+        "Add product to cart with quantity",
+        "Remove product from cart",
+        "Update product quantity in cart",
+        "Cart persisted in localStorage",
+        "Cart total calculated automatically",
+        "Cart item count displayed in header",
+        "Cart state managed via React Query"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create cart state management hook using React Query for cart operations. Implement addToCart, removeFromCart, updateQuantity, clearCart functions. Persist cart to localStorage and sync on mount. Calculate cart totals and item count. Export CartItem type with productId, quantity, name, price, image fields."
+        },
+        {
+          "path": "frontend/src/components/CartIcon.tsx",
+          "operation": "create",
+          "description": "Create cart icon component with item count badge for navbar. Use useCart hook to display current cart item count. Link to /cart page."
+        },
+        {
+          "path": "frontend/src/components/AddToCartButton.tsx",
+          "operation": "create",
+          "description": "Create reusable add-to-cart button component accepting product details and quantity. Use useCart hook to add items. Show success feedback animation on add."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Implement checkout flow with shipping, validation, order summary, and submission",
+      "acceptanceCriteria": [
+        "Shipping address form with validation",
+        "Inventory validation before order placement",
+        "Order summary shows items, total, commission",
+        "Order submission to backend API",
+        "Payment status handling (PENDING, COMPLETED, FAILED)",
+        "Success confirmation with order number",
+        "Error handling for failed orders"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCheckout.ts",
+          "operation": "create",
+          "description": "Create checkout flow hook managing shipping form state, inventory validation, and order submission. Use createOrder backend method with cart items, franchiseId resolved from subdomain (passed as prop), and paymentStatus. Handle success/error states. Clear cart on successful order. Return order confirmation data."
+        },
+        {
+          "path": "frontend/src/components/checkout/ShippingForm.tsx",
+          "operation": "create",
+          "description": "Create shipping address form component with fields: name, address line 1, address line 2, city, state, zip, phone. Use shadcn/ui Form components for validation. Export form data type."
+        },
+        {
+          "path": "frontend/src/components/checkout/OrderSummary.tsx",
+          "operation": "create",
+          "description": "Create order summary component displaying cart items with images, quantities, prices, subtotal, tax estimate, and total. Show commission calculation preview if applicable."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutSuccessPage.tsx",
+          "operation": "create",
+          "description": "Create order confirmation success page displaying order number, estimated delivery date, and order summary. Include link to track order. Accept order data via route state."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add /checkout/success route for order confirmation page. Pass order data via route state from checkout submission."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Implement authentication flow with login, registration, JWT storage, and role-based redirect",
+      "acceptanceCriteria": [
+        "Login form with email and password validation",
+        "Registration form with role selection",
+        "JWT token stored in localStorage",
+        "Token included in Authorization header",
+        "Role-based redirect after login",
+        "Logout clears token and redirects",
+        "Protected routes check authentication"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAuth.ts",
+          "operation": "create",
+          "description": "Create authentication hook using authorization component's useInternetIdentity pattern. Wrap Internet Identity login/logout with role-based redirect logic. After login, fetch user profile using getCallerUserProfile to determine role (superAdmin, franchise, customer). Redirect to appropriate dashboard: /admin/dashboard for superAdmin, /franchise/dashboard for franchise, / for customer. Clear query cache on logout."
+        },
+        {
+          "path": "frontend/src/components/ProtectedRoute.tsx",
+          "operation": "create",
+          "description": "Create protected route wrapper component checking authentication status using authorization component. Redirect to /login if not authenticated. Accept required role prop to enforce role-based access. Use isCallerAdmin for admin checks."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create user profile setup modal following authorization component pattern. Show modal when user has no profile (getCallerUserProfile returns null). Collect name, email, and role. Save using saveCallerUserProfile. Prevent modal flash using authorization component's loading state pattern."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create user profile hook wrapping getCallerUserProfile backend method with React Query. Follow authorization component's useGetCallerUserProfile pattern to prevent modal flash. Return profile data, loading states, and isFetched flag."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Implement product filtering and search with URL query parameters",
+      "acceptanceCriteria": [
+        "Category filter dropdown",
+        "Price range slider",
+        "Availability toggle (in stock only)",
+        "Text search input for name/description",
+        "Filters applied to product list",
+        "URL reflects active filters",
+        "Clear all filters button"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProductFilters.tsx",
+          "operation": "create",
+          "description": "Create product filters component with category dropdown, price range slider (using shadcn/ui Slider), availability checkbox, and text search input. Sync filter state with URL query parameters using useSearchParams. Emit filter change events to parent. Include clear filters button."
+        },
+        {
+          "path": "frontend/src/hooks/useProductFilters.ts",
+          "operation": "create",
+          "description": "Create product filters hook managing filter state synchronized with URL query parameters. Parse and serialize category, priceMin, priceMax, inStock, and search query params. Return filter state, setter functions, and clear function. Apply filters client-side to products fetched from getAllProducts."
+        },
+        {
+          "path": "frontend/src/pages/ProductCatalogPage.tsx",
+          "operation": "modify",
+          "description": "Integrate ProductFilters component and useProductFilters hook. Display filtered products in responsive grid. Show active filter badges. Update URL when filters change."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Create inventory allocation interface in Super Admin dashboard",
+      "acceptanceCriteria": [
+        "Grid layout with products as rows, franchises as columns",
+        "Input fields for allocated stock quantity",
+        "Validation prevents over-allocation",
+        "Shows remaining global stock",
+        "Save button updates allocations",
+        "Success/error feedback on save",
+        "Read-only for FRANCHISE role"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/InventoryAllocationGrid.tsx",
+          "operation": "create",
+          "description": "Create inventory allocation grid component with products as rows and franchises as columns (table layout). Each cell contains input field for allocated stock with validation preventing over-allocation against globalStock. Calculate and display remaining stock per product. Use updateInventory backend method on save. Show success toast on successful update."
+        },
+        {
+          "path": "frontend/src/hooks/useInventoryAllocation.ts",
+          "operation": "create",
+          "description": "Create inventory allocation hook managing grid state and save logic. Fetch products using getAllProducts and franchises using getAllFranchises. For each product-franchise pair, fetch current allocation using getInventoryByFranchise. Track changes in allocation state. Validate allocations don't exceed global stock. Batch save changes using updateInventory."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Implement order tracking page with status timeline visualization",
+      "acceptanceCriteria": [
+        "Order lookup form with order number and email",
+        "Order status timeline visualization",
+        "Current status highlighted",
+        "Shipping tracking information",
+        "Order items list with prices",
+        "Estimated delivery date display",
+        "Error message for invalid order number"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/OrderStatusTimeline.tsx",
+          "operation": "create",
+          "description": "Create order status timeline component visualizing order progression through states: Placed → Processing → Shipped → Delivered. Highlight current status. Use vertical stepper or progress bar layout. Display timestamps for completed stages."
+        },
+        {
+          "path": "frontend/src/hooks/useOrderTracking.ts",
+          "operation": "create",
+          "description": "Create order tracking hook accepting order number. Fetch order using getOrder backend method. Parse order status and map to timeline stages. Calculate estimated delivery date based on createdAt and current status. Return order data, timeline state, and loading/error states."
+        },
+        {
+          "path": "frontend/src/pages/OrderTrackingPage.tsx",
+          "operation": "modify",
+          "description": "Integrate OrderStatusTimeline component and useOrderTracking hook. Display order lookup form, then show timeline, shipping details, and items list after successful lookup. Handle invalid order number errors with user-friendly message."
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Implement revenue analytics chart in Super Admin dashboard",
+      "acceptanceCriteria": [
+        "Line chart for revenue trends",
+        "Toggle between daily, weekly, monthly views",
+        "Pie chart for commission by franchise",
+        "Bar chart for order volume",
+        "Date range picker for custom periods",
+        "Export chart data as CSV",
+        "Responsive chart sizing"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/RevenueChart.tsx",
+          "operation": "create",
+          "description": "Create revenue chart component using Recharts LineChart for revenue trends over time. Accept aggregated data and timeframe toggle (daily/weekly/monthly). Implement responsive container and custom tooltips."
+        },
+        {
+          "path": "frontend/src/components/admin/CommissionBreakdownChart.tsx",
+          "operation": "create",
+          "description": "Create commission breakdown pie chart using Recharts PieChart. Display commission distribution by franchise with franchise names as labels and percentages."
+        },
+        {
+          "path": "frontend/src/components/admin/OrderVolumeChart.tsx",
+          "operation": "create",
+          "description": "Create order volume bar chart using Recharts BarChart. Show order counts by timeframe with color-coded bars by order status."
+        },
+        {
+          "path": "frontend/src/hooks/useRevenueAnalytics.ts",
+          "operation": "create",
+          "description": "Create revenue analytics hook aggregating data from getAllOrders and getCommissionsByFranchise backend methods. Group revenue by date based on selected timeframe. Calculate commission totals per franchise. Generate order volume counts. Support date range filtering. Implement CSV export function converting chart data to downloadable file."
+        },
+        {
+          "path": "frontend/src/components/admin/DateRangePicker.tsx",
+          "operation": "create",
+          "description": "Create date range picker component using shadcn/ui Calendar component. Allow selection of start and end dates for analytics filtering. Emit range change events."
+        }
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "summary": "Implement franchise earnings visualization with downloadable commission statement",
+      "acceptanceCriteria": [
+        "Earnings timeline chart",
+        "Pending vs paid payout summary cards",
+        "Order count with commission totals",
+        "Date range filter for earnings",
+        "Download commission statement button",
+        "Statement includes all transaction details",
+        "PDF or CSV format options"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/franchise/EarningsChart.tsx",
+          "operation": "create",
+          "description": "Create earnings timeline chart using Recharts LineChart showing commission earned over time. Display pending and paid commission with different colors. Accept date-filtered commission data."
+        },
+        {
+          "path": "frontend/src/components/franchise/PayoutSummaryCards.tsx",
+          "operation": "create",
+          "description": "Create summary cards component displaying total pending payouts, total paid amounts, order count, and total commission. Use card layout with icons and color coding."
+        },
+        {
+          "path": "frontend/src/hooks/useEarningsData.ts",
+          "operation": "create",
+          "description": "Create earnings data hook fetching commissions using getCommissionsByFranchise filtered by franchise owner's franchiseId from user profile. Aggregate pending vs paid totals. Group commissions by date for chart data. Support date range filtering. Return summary metrics and chart data."
+        },
+        {
+          "path": "frontend/src/utils/commissionStatementGenerator.ts",
+          "operation": "create",
+          "description": "Create commission statement generator utility accepting commission data and generating downloadable PDF or CSV report. Include transaction details: order number, date, commission amount, payout status. Use jsPDF library for PDF generation or simple CSV string generation. Export download function."
+        }
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "summary": "Create minimal, modern design system with distinct color palette (avoiding blue and purple)",
+      "acceptanceCriteria": [
+        "Custom color palette excluding blue and purple",
+        "Typography scale with consistent font weights",
+        "Button variants (primary, secondary, danger, outline)",
+        "Card component with consistent padding and shadows",
+        "Form inputs with validation states (error, success)",
+        "Cohesive spacing system using Tailwind utilities",
+        "Design system applied to all UI elements"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define custom design system in global CSS. Create CSS custom properties for color palette using warm tones (orange, teal, amber) as primary colors, avoiding blue and purple. Define typography scale with font sizes, weights, and line heights. Add utility classes for button variants, card styles, and form states. Use Tailwind @apply directives for reusable component classes."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom color palette (primary: orange/teal, secondary: amber, accent: green, neutral: gray), typography configuration, spacing scale, and shadow utilities. Configure custom colors to exclude blue and purple. Define button and card component variants."
+        },
+        {
+          "path": "frontend/src/components/ui/Button.tsx",
+          "operation": "create",
+          "description": "Create Button component with variants: primary (orange bg), secondary (amber bg), danger (red bg), outline (border only). Use consistent padding, border radius, and hover states. Apply design system colors from Tailwind config."
+        },
+        {
+          "path": "frontend/src/components/ui/Card.tsx",
+          "operation": "create",
+          "description": "Create Card component with consistent padding, border radius, background color, and shadow. Support variants for elevated and flat styles. Apply design system spacing and shadows."
+        },
+        {
+          "path": "frontend/src/components/ui/Input.tsx",
+          "operation": "create",
+          "description": "Create Input component with consistent styling, focus states, and validation state variants (default, error with red border, success with green border). Use design system colors and typography."
+        }
+      ]
+    }
+  ]
+}

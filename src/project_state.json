@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Multi-tenant SaaS franchise e-commerce platform with subdomain-based store rendering, centralized backend, role-based JWT authentication, commission management, and inventory allocation system",
+  "architectural_notes": [
+    "Multi-tenant SaaS with subdomain-based routing (delhi.brand.com, mumbai.brand.com)",
+    "Node.js/Express backend with MongoDB Atlas, JWT authentication",
+    "Role hierarchy: SUPER_ADMIN (full control), FRANCHISE (order fulfillment), CUSTOMER (shopping)",
+    "Commission auto-calculation: commission = orderTotal × franchiseCommissionRate / 100",
+    "Subdomain middleware resolves franchise context for all requests",
+    "Inventory allocation model separates global stock from franchise-specific allocations",
+    "Frontend: React with Bootstrap 5, separate dashboards per role",
+    "Deployment: Backend on AWS EC2/DigitalOcean, Frontend on Vercel, wildcard DNS (*.brand.com)",
+    "Scalability: MongoDB indexing, optional Redis caching, future microservices for orders",
+    "Security: bcrypt password hashing, JWT tokens, role-based route protection"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-public-customer-facing-storefront-pages-in-react-homepage-product-catalog-with-filtering-and-search-product-details-page-shopping-cart-checkout-flow-login-register-forms-and-order-tracking-page-use-tailwind-css-for-styling",
+      "title": "Create public customer-facing storefront pages in React: Homepage, Product Catalog with filtering and search, Product Details page, Shopping Cart, Checkout flow, Login/Register forms, and Order Tracking page. Use Tailwind CSS for styling.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-super-admin-dashboard-in-react-with-product-management-full-crud-franchise-approval-panel-inventory-allocation-grid-orders-control-view-all-override-status-approve-refunds-revenue-chart-and-notification-center-require-super-admin-role",
+      "title": "Create Super Admin dashboard in React with Product Management (full CRUD), Franchise Approval Panel, Inventory Allocation Grid, Orders Control (view all, override status, approve refunds), Revenue Chart, and Notification Center. Require SUPER_ADMIN role.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-franchise-owner-dashboard-in-react-with-orders-table-assigned-to-their-franchise-fulfillment-update-controls-update-shipping-status-earnings-graph-showing-commission-over-time-customer-list-and-commission-statement-download-require-franchise-role-and-filter-data-by-franchiseid",
+      "title": "Create Franchise Owner dashboard in React with Orders Table (assigned to their franchise), Fulfillment Update controls (update shipping status), Earnings Graph showing commission over time, Customer List, and Commission Statement download. Require FRANCHISE role and filter data by franchiseId.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-shopping-cart-state-management-in-react-using-react-query-support-add-to-cart-remove-from-cart-update-quantity-and-persist-cart-in-browser-storage-calculate-cart-total-and-item-count",
+      "title": "Implement shopping cart state management in React using React Query. Support add to cart, remove from cart, update quantity, and persist cart in browser storage. Calculate cart total and item count.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-checkout-flow-in-react-that-collects-shipping-address-validates-inventory-allocation-for-the-franchise-displays-order-summary-with-commission-calculation-preview-and-submits-order-to-backend-handle-payment-status-updates",
+      "title": "Implement checkout flow in React that collects shipping address, validates inventory allocation for the franchise, displays order summary with commission calculation preview, and submits order to backend. Handle payment status updates.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-authentication-flow-in-react-with-login-and-registration-forms-store-jwt-token-in-localstorage-after-successful-login-include-token-in-api-request-headers-redirect-based-on-user-role-super-admin-to-admin-dashboard-franchise-to-franchise-dashboard-customer-to-storefront",
+      "title": "Implement authentication flow in React with login and registration forms. Store JWT token in localStorage after successful login. Include token in API request headers. Redirect based on user role: SUPER_ADMIN to admin dashboard, FRANCHISE to franchise dashboard, CUSTOMER to storefront.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-product-filtering-and-search-in-react-on-the-catalog-page-support-filtering-by-category-price-range-and-availability-include-text-search-by-product-name-and-description-update-url-query-parameters-to-maintain-filter-state",
+      "title": "Implement product filtering and search in React on the catalog page. Support filtering by category, price range, and availability. Include text search by product name and description. Update URL query parameters to maintain filter state.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-order-tracking-page-in-react-where-customers-can-enter-their-order-number-and-email-to-view-order-status-timeline-placed-processing-shipped-delivered-shipping-details-and-items-display-estimated-delivery-date",
+      "title": "Implement order tracking page in React where customers can enter their order number and email to view order status, timeline (Placed → Processing → Shipped → Delivered), shipping details, and items. Display estimated delivery date.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-minimal-modern-and-cohesive-visual-design-system-for-the-application-with-a-distinct-color-palette-avoid-blue-and-purple-consistent-typography-hierarchy-button-styles-card-components-and-form-input-styling-apply-consistently-across-all-pages-and-dashboards",
+      "title": "Create a minimal, modern, and cohesive visual design system for the application with a distinct color palette (avoid blue and purple), consistent typography hierarchy, button styles, card components, and form input styling. Apply consistently across all pages and dashboards.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Multi-tenant subdomain routing and franchise isolation",
+      "reqIds": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Role-based authentication system (Super Admin, Franchise, Customer)",
+      "reqIds": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Commission calculation and tracking system",
+      "reqIds": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Inventory allocation per franchise",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Payment gateway integration with webhook processing",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Admin dashboard with product management and analytics",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Franchise dashboard with order fulfillment and earnings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Customer storefront with cart and checkout",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Notification system (Email, SMS, WhatsApp)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Order tracking and returns management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Implement User data model in Motoko with fields: name (Text), email (Text), password (Text), role (enum: SUPER_ADMIN, FRANCHISE, CUSTOMER), franchiseId (optional Principal), isApproved (Bool), createdAt (Nat). Include unique email constraint logic.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Implement Franchise data model in Motoko with fields: name (Text), subdomain (Text), location (Text), commissionRate (Float), status (enum: PENDING, APPROVED, SUSPENDED), bannerImage (Text), createdAt (Nat). Include unique subdomain constraint.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Implement Product data model in Motoko with fields: name (Text), description (Text), category (Text), price (Float), globalStock (Nat), images (Array of Text), isActive (Bool). Support product CRUD operations.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Implement Inventory allocation model in Motoko linking products to franchises with fields: productId (Principal), franchiseId (Principal), allocatedStock (Nat). Support queries by franchise and product.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement Order data model in Motoko with fields: orderNumber (Text), customerId (Principal), franchiseId (Principal), items (Array of OrderItem with productId, quantity, price), totalAmount (Float), paymentStatus (enum: PENDING, COMPLETED, FAILED), orderStatus (enum: PLACED, PROCESSING, SHIPPED, DELIVERED, CANCELLED), commissionCalculated (Bool), commission (Float), createdAt (Nat).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Implement Commission report model in Motoko with fields: franchiseId (Principal), orderId (Principal), commissionAmount (Float), payoutStatus (enum: PENDING, PAID), createdAt (Nat). Support aggregation queries by franchise and date range.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Implement JWT-based authentication in Motoko with register and login endpoints. Hash passwords before storage. Generate JWT tokens containing userId and role. Return token on successful login.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Implement role-based authorization middleware in Motoko that verifies JWT tokens and checks user roles. Support role checks for SUPER_ADMIN, FRANCHISE, and CUSTOMER with different permission levels.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Implement subdomain routing logic in Motoko that extracts subdomain from request headers and resolves to franchise. Parse host header, extract subdomain (ignoring 'www' and base domain), and attach resolved franchiseId to request context for order assignment.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Implement commission calculation logic in Motoko that automatically calculates commission when orders are created. Formula: commission = orderTotal × franchise.commissionRate / 100. Store commission amount in Order and create Commission record.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Implement order creation endpoint in Motoko that accepts order data, resolves franchise from subdomain context, validates inventory allocation, calculates commission, and creates order with auto-assigned franchiseId and commission amount.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-29",
+      "summary": "Create inventory allocation interface in Super Admin dashboard that displays products in a grid with franchise columns. Allow admin to input allocated stock quantity per franchise per product. Validate that allocated stock does not exceed global stock. Save allocations to backend.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-31",
+      "summary": "Implement revenue analytics chart in Super Admin dashboard using Chart.js or similar library. Display total revenue over time (daily, weekly, monthly views), commission breakdown by franchise, and order volume trends. Include date range selector.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-32",
+      "summary": "Implement franchise earnings visualization in Franchise dashboard showing commission earned over time, total pending payouts, total paid amounts, and order count. Include downloadable commission statement as PDF or CSV.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Franchise E-commerce Platform",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

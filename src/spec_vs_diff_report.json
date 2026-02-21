@@ -1,0 +1,136 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-21T10:27:27.738Z",
+  "summary": "The diff implements a multi-tenant franchise e-commerce SaaS platform on the Internet Computer with Motoko backend and React frontend. It includes comprehensive data models (User, Franchise, Product, Order, Commission, Inventory), authentication/authorization using Internet Identity, subdomain-based franchise resolution, role-based access control, and frontend dashboards for super admin, franchise owners, and customers. The implementation uses Tailwind CSS for styling and includes cart management, checkout flows, order tracking, and product filtering. However, several requirements are missing or incomplete.",
+  "missing_requirements": [
+    {
+      "id": "REQ-7",
+      "requirement": "Implement JWT-based authentication in Motoko with register and login endpoints. Hash passwords before storage. Generate JWT tokens containing userId and role. Return token on successful login.",
+      "reason": "The implementation uses Internet Identity authentication instead of JWT-based authentication. While User model includes password field, there are no JWT token generation, password hashing, or traditional register/login endpoints visible in the backend code.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Implement role-based authorization middleware in Motoko that verifies JWT tokens and checks user roles. Support role checks for SUPER_ADMIN, FRANCHISE, and CUSTOMER with different permission levels.",
+      "reason": "The implementation uses AccessControl system and MixinAuthorization, but does not implement JWT token verification. The authorization is based on Internet Identity principals rather than JWT tokens.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Implement subdomain routing logic in Motoko that extracts subdomain from request headers and resolves to franchise. Parse host header, extract subdomain (ignoring 'www' and base domain), and attach resolved franchiseId to request context for order assignment.",
+      "reason": "No evidence of subdomain extraction or host header parsing logic in the backend. The backend code does not show functions to extract subdomains from HTTP headers or resolve franchises based on subdomain routing.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "requirement": "Implement revenue analytics chart in Super Admin dashboard using Chart.js or similar library. Display total revenue over time (daily, weekly, monthly views), commission breakdown by franchise, and order volume trends. Include date range selector.",
+      "reason": "RevenueAnalyticsPage is referenced in routing but the actual page implementation with charts, date range selectors, and revenue visualization is not included in the diff.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "requirement": "Implement franchise earnings visualization in Franchise dashboard showing commission earned over time, total pending payouts, total paid amounts, and order count. Include downloadable commission statement as PDF or CSV.",
+      "reason": "EarningsPage and CommissionStatementPage are referenced in routing but their actual implementations with earnings charts, payout summaries, and downloadable statements are not included in the diff.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "requirement": "Create a minimal, modern, and cohesive visual design system for the application with a distinct color palette (avoid blue and purple), consistent typography hierarchy, button styles, card components, and form input styling. Apply consistently across all pages and dashboards.",
+      "reason": "No custom design system implementation is visible. The code uses Shadcn UI components and Tailwind CSS but does not show a custom color palette configuration or design system that specifically avoids blue and purple colors. Theme configuration is not included in the diff.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication system with ProfileSetupModal",
+      "reason": "The BuildRequest explicitly requires JWT-based authentication (REQ-7), but the implementation uses Internet Identity system with hooks (useInternetIdentity), profile setup modal, and identity-based authentication instead of JWT tokens.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useAuth.ts"
+      ]
+    },
+    {
+      "description": "Blob storage mixin (MixinStorage) in backend",
+      "reason": "The backend includes blob-storage functionality via MixinStorage which is not mentioned in any requirement. The BuildRequest does not specify file upload or blob storage requirements.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "ThemeProvider and next-themes integration",
+      "reason": "The frontend includes theme switching functionality via ThemeProvider from 'next-themes' which is not specified in any requirement. No dark/light mode requirement exists in the BuildRequest.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.75,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AccessDeniedScreen.tsx",
+    "frontend/src/components/AddToCartButton.tsx",
+    "frontend/src/components/CartIcon.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Navbar.tsx",
+    "frontend/src/components/OrderStatusTimeline.tsx",
+    "frontend/src/components/ProductFilters.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/ProtectedRoute.tsx",
+    "frontend/src/components/admin/AdminLayout.tsx",
+    "frontend/src/components/checkout/OrderSummary.tsx",
+    "frontend/src/components/checkout/ShippingForm.tsx",
+    "frontend/src/components/franchise/FranchiseLayout.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useAuth.ts",
+    "frontend/src/hooks/useCart.ts",
+    "frontend/src/hooks/useCheckout.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useProductFilters.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/layouts/MainLayout.tsx",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CartPage.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/CheckoutSuccessPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LoginPage.tsx",
+    "frontend/src/pages/OrderTrackingPage.tsx",
+    "frontend/src/pages/ProductCatalogPage.tsx",
+    "frontend/src/pages/ProductDetailsPage.tsx",
+    "frontend/src/pages/RegisterPage.tsx",
+    "frontend/src/pages/admin/AdminDashboardPage.tsx",
+    "frontend/src/pages/admin/AllOrdersPage.tsx",
+    "frontend/src/pages/admin/FranchiseApprovalPage.tsx",
+    "frontend/src/pages/admin/InventoryAllocationPage.tsx",
+    "frontend/src/pages/admin/ProductManagementPage.tsx",
+    "frontend/src/pages/admin/RevenueAnalyticsPage.tsx",
+    "frontend/src/pages/franchise/CommissionStatementPage.tsx",
+    "frontend/src/pages/franchise/CustomersPage.tsx",
+    "frontend/src/pages/franchise/EarningsPage.tsx",
+    "frontend/src/pages/franchise/FranchiseDashboardPage.tsx",
+    "frontend/src/pages/franchise/OrdersManagementPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
